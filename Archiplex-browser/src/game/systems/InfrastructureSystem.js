@@ -150,7 +150,11 @@ export default class InfrastructureSystem {
     // PLACEMENT
     // --------------------------------------------------
 
+<<<<<<< Updated upstream
     placeAt(x, y, type, rotation = 0) {
+=======
+    placeAt(x, y, type, rotation = 0, hasSpriteOverlay = false) {
+>>>>>>> Stashed changes
         if (this.destroyed || !this.isValidType(type)) {
             return false;
         }
@@ -158,6 +162,14 @@ export default class InfrastructureSystem {
         const key = this.key(x, y);
 
         if (this.structures.has(key)) {
+<<<<<<< Updated upstream
+=======
+            const existing = this.structures.get(key);
+            if (hasSpriteOverlay) {
+                existing.hasSpriteOverlay = true;
+                this.draw();
+            }
+>>>>>>> Stashed changes
             return false;
         }
 
@@ -167,7 +179,12 @@ export default class InfrastructureSystem {
             type,
             rotation: ((rotation % 4) + 4) % 4,
             connected: false,
+<<<<<<< Updated upstream
             blocked: false
+=======
+            blocked: false,
+            hasSpriteOverlay: Boolean(hasSpriteOverlay)
+>>>>>>> Stashed changes
         };
 
         this.structures.set(key, structure);
@@ -236,6 +253,15 @@ export default class InfrastructureSystem {
         this.graphics.clear();
 
         for (const structure of this.structures.values()) {
+<<<<<<< Updated upstream
+=======
+            // Skip primitive geometric drawing when a real PNG sprite covers this tile
+            // (eliminates the blue pipe bar sticking out behind catch basins)
+            if (structure.hasSpriteOverlay) {
+                continue;
+            }
+
+>>>>>>> Stashed changes
             const x = structure.x * this.tileSize;
             const y = structure.y * this.tileSize;
 

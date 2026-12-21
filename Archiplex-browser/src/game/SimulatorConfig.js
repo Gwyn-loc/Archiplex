@@ -73,9 +73,15 @@ export const SIMULATOR_CONFIGS = {
 
     combined: {
         id: 'combined',
+<<<<<<< Updated upstream
         title: 'Archiplex Development Mode',
         description:
             'Access all construction tools and simulation systems during development.',
+=======
+        title: 'Archiplex Sandbox Mode',
+        description:
+            'Free-build sandbox with all roads, drainage, sewer, and traffic simulation tools.',
+>>>>>>> Stashed changes
 
         constructionTypes: [
             'road',
@@ -124,6 +130,15 @@ export function isSystemEnabled(config, systemName) {
 }
 
 export function isConstructionAvailable(config, constructionType) {
+<<<<<<< Updated upstream
+=======
+    if (constructionType && constructionType.startsWith('road-')) {
+        return (
+            config.constructionTypes.includes('road') ||
+            config.constructionTypes.includes(constructionType)
+        );
+    }
+>>>>>>> Stashed changes
     return config.constructionTypes.includes(constructionType);
 }
 

@@ -1,6 +1,10 @@
 
 import Phaser from 'phaser';
 
+<<<<<<< Updated upstream
+=======
+import LoadingScene from './scenes/LoadingScene.js';
+>>>>>>> Stashed changes
 import SimulatorMenuScene from './scenes/SimulatorMenuScene.js';
 import WorldScene from './scenes/WorldScene.js';
 import LevelSelectionScene from './scenes/LevelSelectionScene.js';
@@ -26,6 +30,10 @@ const config = {
 
     scene: [
     SimulatorMenuScene,
+<<<<<<< Updated upstream
+=======
+    LoadingScene,
+>>>>>>> Stashed changes
     LevelSelectionScene,
     WorldScene
 ]

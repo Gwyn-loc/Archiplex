@@ -23,6 +23,12 @@ export default class LevelSelectionScene extends Phaser.Scene {
     }
 
     create() {
+<<<<<<< Updated upstream
+=======
+        if (this.input) {
+            this.input.enabled = true;
+        }
+>>>>>>> Stashed changes
         this.createBackground();
         this.createHeader();
         this.createLevelCards();
@@ -283,9 +289,18 @@ export default class LevelSelectionScene extends Phaser.Scene {
             return;
         }
 
+<<<<<<< Updated upstream
         this.scene.start('WorldScene', {
             simulatorType: this.simulatorType,
             levelId: level.id
+=======
+        this.scene.start('LoadingScene', {
+            nextScene: 'WorldScene',
+            nextData: {
+                simulatorType: this.simulatorType,
+                levelId: level.id
+            }
+>>>>>>> Stashed changes
         });
     }
 

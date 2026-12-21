@@ -53,9 +53,32 @@ export default class ObjectiveSystem {
         return Array.from(this.playerStructures.values());
     }
 
+<<<<<<< Updated upstream
     getPlayerCount(types) {
         return this.getPlayerStructures().filter(
             structure => types.includes(structure.type)
+=======
+    isRoadType(type) {
+        return Boolean(
+            type && (
+                type === 'road' ||
+                type === 'hump' ||
+                type.startsWith('road-')
+            )
+        );
+    }
+
+    getPlayerCount(types) {
+        const expanded = new Set(types);
+        if (expanded.has('road')) {
+            expanded.add('road-straight');
+            expanded.add('road-turn');
+            expanded.add('road-t-intersection');
+            expanded.add('road-intersection');
+        }
+        return this.getPlayerStructures().filter(
+            structure => expanded.has(structure.type)
+>>>>>>> Stashed changes
         ).length;
     }
 
@@ -69,8 +92,12 @@ export default class ObjectiveSystem {
 
     isDriveableRoad(tile) {
         return Boolean(
+<<<<<<< Updated upstream
             tile &&
             (tile.type === 'road' || tile.type === 'hump')
+=======
+            tile && this.isRoadType(tile.type)
+>>>>>>> Stashed changes
         );
     }
 
@@ -126,9 +153,13 @@ export default class ObjectiveSystem {
 
     hasPlayerBuiltRoadConnection(minimumTiles) {
         const playerRoads = this.getPlayerStructures().filter(
+<<<<<<< Updated upstream
             structure =>
                 structure.type === 'road' ||
                 structure.type === 'hump'
+=======
+            structure => this.isRoadType(structure.type)
+>>>>>>> Stashed changes
         );
 
         for (const playerRoad of playerRoads) {
@@ -153,6 +184,7 @@ export default class ObjectiveSystem {
 
     hasPlayerBuiltIntersection() {
         return this.getPlayerStructures().some(item => {
+<<<<<<< Updated upstream
             if (
                 item.type !== 'road' &&
                 item.type !== 'hump'
@@ -160,6 +192,19 @@ export default class ObjectiveSystem {
                 return false;
             }
 
+=======
+            if (!this.isRoadType(item.type)) {
+                return false;
+            }
+
+            if (
+                item.type === 'road-t-intersection' ||
+                item.type === 'road-intersection'
+            ) {
+                return true;
+            }
+
+>>>>>>> Stashed changes
             const tile = this.getRoad(item.x, item.y);
 
             return tile && (

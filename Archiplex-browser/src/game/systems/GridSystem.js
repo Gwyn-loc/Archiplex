@@ -33,4 +33,14 @@ export default class GridSystem {
             );
         }
     }
+<<<<<<< Updated upstream
+=======
+
+    destroy() {
+        if (this.graphics) {
+            this.graphics.destroy();
+            this.graphics = null;
+        }
+    }
+>>>>>>> Stashed changes
 }
